@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SEIKO — Interactive Knowledge &amp; Laboratory Hub</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23040811'/%3E%3Cpath d='M68 30 C68 20, 32 20, 32 34 C32 48, 68 48, 68 64 C68 78, 32 78, 32 68' fill='none' stroke='%2338bdf8' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='72' cy='24' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -14,8 +14,8 @@
     <div class="brand">
       <div class="brand-logo">S</div>
       <div class="brand-text">
-        <h1>SEIKO</h1>
-        <span>INTERACTIVE KNOWLEDGE SYSTEM</span>
+        <h1>SEIKO <span class="ver-badge">OS v2.4</span></h1>
+        <span>INTERACTIVE KNOWLEDGE &amp; SIMULATION NETWORK</span>
       </div>
     </div>
 
@@ -30,40 +30,60 @@
   <main class="container">
     <!-- HERO SECTION -->
     <section class="hero">
-      <div class="hero-kicker">UNIFIED LEARNING &amp; SIMULATION PLATFORM</div>
+      <div class="hero-top-row">
+        <span class="hero-kicker">● 7 INTERACTIVE MODULES ONLINE</span>
+        <span class="hero-subtag">ALL-DEVICE READY</span>
+      </div>
       <h2>สำรวจ ทดลอง และเข้าใจทุกศาสตร์ผ่านการลงมือทำ</h2>
-      <p>คลังห้องทดลองเสมือนจริงและเครื่องมือการเรียนรู้เชิงโต้ตอบ ครอบคลุมวิทยาศาสตร์ คณิตศาสตร์ และศาสตร์แห่งอนาคต ออกแบบให้ใช้งานได้ลื่นไหลบนทุกหน้าจอ</p>
+      <p>คลังห้องทดลองเสมือนจริงและเครื่องมือการเรียนรู้เชิงโต้ตอบ ครอบคลุมวิทยาศาสตร์ คณิตศาสตร์ และวิทยาการคำนวณ ออกแบบให้ใช้งานได้ลื่นไหลและคมชัดบนทุกหน้าจอ</p>
+
+      <!-- SEARCH & FILTER BAR -->
+      <div class="control-strip">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="moduleSearchInput" placeholder="ค้นหาห้องทดลอง (เช่น ตารางธาตุ, แก๊ส, สมการ, เศษส่วน, DNA)...">
+        </div>
+        <div class="filter-pills" id="categoryFilters">
+          <button class="f-pill active" data-cat="all">ทั้งหมด (ALL)</button>
+          <button class="f-pill" data-cat="science">SCIENCE</button>
+          <button class="f-pill" data-cat="math">MATHEMATICS</button>
+          <button class="f-pill" data-cat="computing">COMPUTING</button>
+        </div>
+      </div>
     </section>
 
     <!-- ==========================================
          หมวด 1: SCIENCE (วิทยาศาสตร์)
          ========================================== -->
-    <section class="portal-section">
+    <section class="portal-section" data-section="science">
       <div class="section-head">
-        <h3>01 // SCIENCE (วิทยาศาสตร์)</h3>
+        <div class="sh-left">
+          <span class="sec-num">01</span>
+          <h3>SCIENCE (วิทยาศาสตร์)</h3>
+        </div>
         <span class="badge-count">PORTAL &amp; 5 LABS ONLINE</span>
       </div>
 
       <div class="cards-grid">
         <!-- การ์ดหลัก: SEIKO // SCIENCE HUB -->
         <a class="module-card live featured" href="https://chanatpakorn3757.github.io/Seiko-science/">
-          <div>
+          <div class="card-main">
             <div class="m-top">
               <div class="m-icon">SCI</div>
-              <span class="status-pill live">● PORTAL ONLINE</span>
+              <span class="status-pill portal">★ PORTAL HUB</span>
             </div>
             <h4>SEIKO // SCIENCE Hub (ศูนย์รวมห้องทดลองวิทยาศาสตร์)</h4>
             <p>เข้าสู่หน้าหลักของหมวดวิทยาศาสตร์ รวมตารางธาตุ 118 ตัว การแยกสาร กฎของแก๊ส วงจรไฟฟ้า โครงสร้างเซลล์ และพันธุศาสตร์</p>
           </div>
           <div class="m-footer">
-            <span>ALL SCIENCE MODULES</span>
-            <span>OPEN PORTAL →</span>
+            <span class="cat-label">ALL SCIENCE MODULES</span>
+            <span class="launch-cta">OPEN PORTAL →</span>
           </div>
         </a>
 
         <!-- ตารางธาตุ -->
         <a class="module-card live" href="https://chanatpakorn3757.github.io/Periodic-table-of-elemental-/">
-          <div>
+          <div class="card-main">
             <div class="m-top">
               <div class="m-icon">PTOE</div>
               <span class="status-pill live">● ONLINE</span>
@@ -72,14 +92,14 @@
             <p>ตารางธาตุ 118 ตัว แบบจำลองอะตอม Bohr &amp; spdf โต๊ะผสมสารประกอบ และพันธะโคเวเลนต์ VSEPR</p>
           </div>
           <div class="m-footer">
-            <span>CHEMISTRY</span>
-            <span>LAUNCH →</span>
+            <span class="cat-label">CHEMISTRY</span>
+            <span class="launch-cta">LAUNCH →</span>
           </div>
         </a>
 
         <!-- การแยกสาร -->
         <a class="module-card live" href="https://chanatpakorn3757.github.io/Separation-of-mixtures/">
-          <div>
+          <div class="card-main">
             <div class="m-top">
               <div class="m-icon">SEP</div>
               <span class="status-pill live">● ONLINE</span>
@@ -88,14 +108,14 @@
             <p>จำลองการแยกสาร 10 โมดูล ทั้งการกรอง ตกผลึก กลั่น 3 รูปแบบ กรวยแยก และโครมาโทกราฟีพร้อมคำนวณค่า Rf</p>
           </div>
           <div class="m-footer">
-            <span>CHEMISTRY</span>
-            <span>LAUNCH →</span>
+            <span class="cat-label">CHEMISTRY</span>
+            <span class="launch-cta">LAUNCH →</span>
           </div>
         </a>
 
         <!-- เรื่องแก๊ส -->
         <a class="module-card live" href="https://chanatpakorn3757.github.io/Ideal-gas-laws/">
-          <div>
+          <div class="card-main">
             <div class="m-top">
               <div class="m-icon">PV=nRT</div>
               <span class="status-pill live">● ONLINE</span>
@@ -104,14 +124,14 @@
             <p>จำลองกฎของบอยล์ ชาร์ล เกย์-ลูสแซก อาโวกาโดร PV=nRT การคำนวณโมลที่ STP และความดันย่อยของดอลตัน</p>
           </div>
           <div class="m-footer">
-            <span>CHEMISTRY</span>
-            <span>LAUNCH →</span>
+            <span class="cat-label">CHEMISTRY</span>
+            <span class="launch-cta">LAUNCH →</span>
           </div>
         </a>
 
         <!-- วงจรไฟฟ้า -->
         <a class="module-card live" href="https://chanatpakorn3757.github.io/Electric-circuit-Box/">
-          <div>
+          <div class="card-main">
             <div class="m-top">
               <div class="m-icon">V=IR</div>
               <span class="status-pill live">● ONLINE</span>
@@ -120,14 +140,14 @@
             <p>ต่อวงจรไฟฟ้าอนุกรมและขนานอิสระ ปรับแรงดันและความต้านทาน พร้อมมิเตอร์วัดค่าแบบเรียลไทม์</p>
           </div>
           <div class="m-footer">
-            <span>PHYSICS</span>
-            <span>LAUNCH →</span>
+            <span class="cat-label">PHYSICS</span>
+            <span class="launch-cta">LAUNCH →</span>
           </div>
         </a>
 
         <!-- เซลล์และพันธุศาสตร์ -->
         <a class="module-card live" href="https://chanatpakorn3757.github.io/Cell-structure-and-Genetic/">
-          <div>
+          <div class="card-main">
             <div class="m-top">
               <div class="m-icon">DNA</div>
               <span class="status-pill live">● ONLINE</span>
@@ -136,8 +156,8 @@
             <p>สำรวจออร์แกเนลล์ภายในเซลล์ 13 ชนิด ถอดรหัส DNA/mRNA และตารางพันเนตต์ (Punnett Square)</p>
           </div>
           <div class="m-footer">
-            <span>BIOLOGY</span>
-            <span>LAUNCH →</span>
+            <span class="cat-label">BIOLOGY</span>
+            <span class="launch-cta">LAUNCH →</span>
           </div>
         </a>
       </div>
@@ -146,16 +166,19 @@
     <!-- ==========================================
          หมวด 2: MATHEMATICS (คณิตศาสตร์)
          ========================================== -->
-    <section class="portal-section">
+    <section class="portal-section" data-section="math">
       <div class="section-head">
-        <h3>02 // MATHEMATICS (คณิตศาสตร์)</h3>
+        <div class="sh-left">
+          <span class="sec-num">02</span>
+          <h3>MATHEMATICS (คณิตศาสตร์)</h3>
+        </div>
         <span class="badge-count">2 ONLINE • 1 UPCOMING</span>
       </div>
 
       <div class="cards-grid">
         <!-- สมการเชิงเส้นตัวแปรเดียว -->
         <a class="module-card live" href="https://chanatpakorn3757.github.io/Linear-equations/">
-          <div>
+          <div class="card-main">
             <div class="m-top">
               <div class="m-icon">x=</div>
               <span class="status-pill live">● ONLINE</span>
@@ -164,14 +187,14 @@
             <p>จำลองตาชั่งสมดุลสมการ ax + b = cx + d แก้สมการเศษส่วนด้วย ค.ร.น. ทีละขั้นตอน พร้อมแบบฝึกหัด 5 ระดับ</p>
           </div>
           <div class="m-footer">
-            <span>MATHEMATICS</span>
-            <span>LAUNCH →</span>
+            <span class="cat-label">ALGEBRA</span>
+            <span class="launch-cta">LAUNCH →</span>
           </div>
         </a>
 
         <!-- สมการเชิงเส้นสองตัวแปร -->
         <a class="module-card live" href="https://chanatpakorn3757.github.io/Linear-equations-2vars/">
-          <div>
+          <div class="card-main">
             <div class="m-top">
               <div class="m-icon">(x,y)</div>
               <span class="status-pill live">● ONLINE</span>
@@ -180,14 +203,14 @@
             <p>วาดกราฟเส้นตรงหาจุดตัด วิเคราะห์ความชัน แสดงวิธีทำแบบกำจัดตัวแปรและแทนค่า พร้อมโจทย์ปัญหา 4 ระดับ</p>
           </div>
           <div class="m-footer">
-            <span>MATHEMATICS</span>
-            <span>LAUNCH →</span>
+            <span class="cat-label">ALGEBRA &amp; GRAPH</span>
+            <span class="launch-cta">LAUNCH →</span>
           </div>
         </a>
 
         <!-- เตรียมพัฒนาต่อ -->
         <div class="module-card upcoming">
-          <div>
+          <div class="card-main">
             <div class="m-top">
               <div class="m-icon">f(x)</div>
               <span class="status-pill">COMING SOON</span>
@@ -196,8 +219,8 @@
             <p>สมการกำลังสองตัวแปรเดียว สูตรแยกตัวประกอบ และกราฟพาราโบลาแบบโต้ตอบ</p>
           </div>
           <div class="m-footer">
-            <span>MATHEMATICS</span>
-            <span>IN QUEUE</span>
+            <span class="cat-label">ALGEBRA</span>
+            <span class="launch-cta">IN QUEUE</span>
           </div>
         </div>
       </div>
@@ -206,15 +229,18 @@
     <!-- ==========================================
          หมวด 3: COMPUTING & TECHNOLOGY (วิทยาการคำนวณ)
          ========================================== -->
-    <section class="portal-section">
+    <section class="portal-section" data-section="computing">
       <div class="section-head">
-        <h3>03 // COMPUTING &amp; LOGIC (วิทยาการคำนวณ)</h3>
+        <div class="sh-left">
+          <span class="sec-num">03</span>
+          <h3>COMPUTING &amp; LOGIC (วิทยาการคำนวณ)</h3>
+        </div>
         <span class="badge-count">COMING SOON</span>
       </div>
 
       <div class="cards-grid">
         <div class="module-card upcoming">
-          <div>
+          <div class="card-main">
             <div class="m-top">
               <div class="m-icon">01</div>
               <span class="status-pill">COMING SOON</span>
@@ -223,18 +249,22 @@
             <p>จำลองลอจิกเกต AND, OR, NOT, XOR ตารางค่าความจริง และระบบเลขฐานสอง</p>
           </div>
           <div class="m-footer">
-            <span>COMPUTER SCIENCE</span>
-            <span>IN QUEUE</span>
+            <span class="cat-label">COMPUTER SCIENCE</span>
+            <span class="launch-cta">IN QUEUE</span>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="empty-search-msg hidden" id="emptySearchMsg">
+      ไม่พบโมดูลที่ตรงกับคำค้นหา — ลองค้นหาด้วยคำอื่น หรือกดเลือก "ทั้งหมด (ALL)"
+    </div>
   </main>
 
   <footer>
     SEIKO NETWORK — INTERACTIVE LEARNING ARCHITECTURE
   </footer>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

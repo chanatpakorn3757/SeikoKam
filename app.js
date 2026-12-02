@@ -19,8 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function applyTheme(idx) {
     const t = themes[idx];
     document.documentElement.setAttribute('data-theme', t.id);
-    const labelEl = document.getElementById('themeLabel');
-    if (labelEl) labelEl.textContent = t.label;
+    document.getElementById('themeLabel').textContent = t.label;
     localStorage.setItem('seiko_labs_theme', t.id);
   }
 
@@ -31,58 +30,55 @@ document.addEventListener('DOMContentLoaded', () => {
   applyTheme(currentThemeIdx);
 
   // ==========================================
-  // 2. ระบบกรองตามรายวิชา & ค้นหา
+  // 2. ระบบค้นหา (Search) และกรองหมวดหมู่ (Filter)
   // ==========================================
-  const facTabs = document.querySelectorAll('.fac-tab');
-  const facSections = document.querySelectorAll('.faculty-section');
-  const searchInput = document.getElementById('globalSearchInput');
+  const searchInput = document.getElementById('moduleSearchInput');
+  const filterPills = document.querySelectorAll('.f-pill');
+  const sections = document.querySelectorAll('.portal-section');
   const emptySearchMsg = document.getElementById('emptySearchMsg');
 
-  let selectedFaculty = 'all';
+  let activeCategory = 'all';
 
-  function filterNetwork() {
-    const query = searchInput.value.trim().toLowerCase();
-    let visibleSections = 0;
+  function filterModules() {
+    const keyword = searchInput.value.trim().toLowerCase();
+    let totalVisibleCards = 0;
 
-    facSections.forEach(sec => {
-      const facMatch = selectedFaculty === 'all' || sec.dataset.faculty === selectedFaculty;
-      if (!facMatch) {
+    sections.forEach(sec => {
+      const secCat = sec.dataset.section;
+      const catMatch = (activeCategory === 'all' || activeCategory === secCat);
+
+      if (!catMatch) {
         sec.classList.add('hidden');
         return;
       }
 
-      if (!query) {
-        sec.classList.remove('hidden');
-        sec.querySelectorAll('.module-card, .featured-portal-card').forEach(c => c.classList.remove('hidden'));
-        visibleSections++;
-        return;
-      }
-
-      const cards = sec.querySelectorAll('.module-card, .featured-portal-card');
-      let anyCardMatch = false;
+      const cards = sec.querySelectorAll('.module-card');
+      let sectionVisibleCount = 0;
 
       cards.forEach(card => {
-        const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
-        const match = text.includes(query);
-        card.classList.toggle('hidden', !match);
-        if (match) anyCardMatch = true;
+        const text = card.textContent.toLowerCase();
+        const isMatch = text.includes(keyword);
+        card.classList.toggle('hidden', !isMatch);
+        if (isMatch) {
+          sectionVisibleCount++;
+          totalVisibleCards++;
+        }
       });
 
-      sec.classList.toggle('hidden', !anyCardMatch);
-      if (anyCardMatch) visibleSections++;
+      sec.classList.toggle('hidden', sectionVisibleCount === 0);
     });
 
-    emptySearchMsg.classList.toggle('hidden', visibleSections > 0);
+    emptySearchMsg.classList.toggle('hidden', totalVisibleCards > 0);
   }
 
-  facTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      facTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      selectedFaculty = tab.dataset.faculty;
-      filterNetwork();
+  searchInput.addEventListener('input', filterModules);
+
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeCategory = pill.dataset.cat;
+      filterModules();
     });
   });
-
-  searchInput.addEventListener('input', filterNetwork);
 });

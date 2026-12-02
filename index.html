@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="abyssal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEIKO — Interactive Learning Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23040811'/%3E%3Cpolygon points='50,14 84,33 84,67 50,86 16,67 16,33' fill='none' stroke='%2338bdf8' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="network-header">
+    <div class="brand">
+      <div class="brand-logo">SK</div>
+      <div>
+        <h1>SEIKO</h1>
+        <span class="brand-sub">INTERACTIVE LEARNING PORTAL</span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="global-search">
+        <input type="text" id="globalSearchInput" placeholder="ค้นหาวิชา, ห้องทดลอง, หัวข้อ...">
+      </div>
+      <button class="btn" id="themeBtn" title="เปลี่ยนธีมสี">
+        <span class="theme-swatch"></span>
+        <span id="themeLabel">ABYSSAL</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <main class="container">
+    <section class="hero-banner">
+      <div class="hero-content">
+        <div class="hero-kicker">SEIKO ACADEMIC PLATFORM</div>
+        <h2>ศูนย์รวมสื่อและห้องปฏิบัติการการเรียนรู้แบบโต้ตอบ</h2>
+        <p>เลือกหมวดวิชาที่ต้องการศึกษา ครอบคลุมวิทยาศาสตร์ คณิตศาสตร์ ภาษาไทย และภาษาอังกฤษ พร้อมเครื่องมือจำลองการเรียนรู้เชิงลึก</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-num">04</span>
+          <span class="stat-lbl">SUBJECTS</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" style="color:var(--status-live);">04</span>
+          <span class="stat-lbl">LIVE APPS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECT FILTER TABS -->
+    <nav class="faculty-nav" id="facultyNav">
+      <button class="fac-tab active" data-faculty="all">ทั้งหมด (ALL)</button>
+      <button class="fac-tab" data-faculty="science">SCIENCE (วิทยาศาสตร์)</button>
+      <button class="fac-tab" data-faculty="math">MATHEMATICS (คณิตศาสตร์)</button>
+      <button class="fac-tab" data-faculty="thai">THAI (ภาษาไทย)</button>
+      <button class="fac-tab" data-faculty="english">ENGLISH (ภาษาอังกฤษ)</button>
+    </nav>
+
+    <!-- ============================================================
+         01. SCIENCE (SEIKO // SCIENCE - คงเดิมทั้งหมด)
+         ============================================================ -->
+    <section class="faculty-section" data-faculty="science">
+      <div class="faculty-header">
+        <div>
+          <span class="fac-code">01 // SCIENCE</span>
+          <h3>วิทยาศาสตร์ (SEIKO // SCIENCE)</h3>
+        </div>
+        <span class="fac-badge live">● ONLINE</span>
+      </div>
+
+      <div class="featured-portal-card" data-keywords="science portal chemistry physics biology เคมี ฟิสิกส์ ชีววิทยา ตารางธาตุ วงจรไฟฟ้า เซลล์">
+        <div class="fp-main">
+          <div class="fp-top">
+            <span class="fp-icon">SCI</span>
+            <div>
+              <span class="status-pill live">● MAIN SCIENCE PORTAL</span>
+              <h4>SEIKO // SCIENCE — ศูนย์รวมห้องทดลองวิทยาศาสตร์</h4>
+            </div>
+          </div>
+          <p class="fp-desc">
+            แพลตฟอร์มย่อยหลักที่รวบรวมห้องปฏิบัติการเสมือนจริงด้าน <strong>เคมี (Chemistry)</strong>, <strong>ฟิสิกส์ (Physics)</strong> และ <strong>ชีววิทยา (Biology)</strong> ไว้ในที่เดียว พร้อมระบบเชื่อมโยงธีมและคลังข้อมูลเชิงลึก
+          </p>
+          <div class="quick-modules">
+            <span class="qm-label">เข้าถึงห้องทดลองย่อยโดยตรง:</span>
+            <a class="qm-chip" href="https://chanatpakorn3757.github.io/Periodic-table-of-elemental-/">🧪 Periodic Table &amp; VSEPR</a>
+            <a class="qm-chip" href="https://chanatpakorn3757.github.io/Electric-circuit-Box/">⚡ Electric Circuit Box</a>
+            <a class="qm-chip" href="https://chanatpakorn3757.github.io/Cell-structure-and-Genetic/">🧬 Cell &amp; Genetics Lab</a>
+          </div>
+        </div>
+
+        <div class="fp-action">
+          <a class="launch-btn" href="https://chanatpakorn3757.github.io/seiko-science/">
+            <span>เข้าสู่ SEIKO // SCIENCE</span>
+            <span>OPEN PORTAL →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02. MATHEMATICS (คณิตศาสตร์)
+         ============================================================ -->
+    <section class="faculty-section" data-faculty="math">
+      <div class="faculty-header">
+        <div>
+          <span class="fac-code">02 // MATHEMATICS</span>
+          <h3>คณิตศาสตร์ (Mathematics)</h3>
+        </div>
+        <span class="fac-badge">COMING SOON</span>
+      </div>
+
+      <div class="cards-grid">
+        <div class="module-card upcoming" data-keywords="math calculus graphing function derivative integral คณิตศาสตร์ แคลคูลัส กราฟ">
+          <div>
+            <div class="m-top">
+              <div class="m-icon">∫dx</div>
+              <span class="status-pill">COMING SOON</span>
+            </div>
+            <h4>Calculus &amp; Function Visualizer</h4>
+            <p>วาดกราฟฟังก์ชันหลายตัวแปร จำลองอนุพันธ์ (ความชันเส้นสัมผัส) และอินทิกรัล (พื้นที่ใต้กราฟ) แบบโต้ตอบ</p>
+          </div>
+          <div class="m-footer">
+            <span>MATHEMATICS</span>
+            <span>IN QUEUE</span>
+          </div>
+        </div>
+
+        <div class="module-card upcoming" data-keywords="math matrix algebra trigonometry เมทริกซ์ ตรีโกณมิติ">
+          <div>
+            <div class="m-top">
+              <div class="m-icon">[M]</div>
+              <span class="status-pill">COMING SOON</span>
+            </div>
+            <h4>Algebra, Matrix &amp; Trigonometry</h4>
+            <p>จำลองวงกลมหนึ่งหน่วย การแปลงเชิงเส้นของเมทริกซ์ และการแก้ระบบสมการเชิงซ้อน</p>
+          </div>
+          <div class="m-footer">
+            <span>MATHEMATICS</span>
+            <span>IN QUEUE</span>
+          </div>
+        </div>
+
+        <div class="module-card upcoming" data-keywords="math statistics probability สถิติ ความน่าจะเป็น">
+          <div>
+            <div class="m-top">
+              <div class="m-icon">σ²</div>
+              <span class="status-pill">COMING SOON</span>
+            </div>
+            <h4>Statistics &amp; Probability Lab</h4>
+            <p>ทดลองสุ่มตัวอย่างการแจกแจงแบบปกติ ค่าเบี่ยงเบนมาตรฐาน และการคำนวณความน่าจะเป็น</p>
+          </div>
+          <div class="m-footer">
+            <span>MATHEMATICS</span>
+            <span>IN QUEUE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03. THAI (ภาษาไทย)
+         ============================================================ -->
+    <section class="faculty-section" data-faculty="thai">
+      <div class="faculty-header">
+        <div>
+          <span class="fac-code">03 // THAI</span>
+          <h3>ภาษาไทย (Thai Language &amp; Literature)</h3>
+        </div>
+        <span class="fac-badge">COMING SOON</span>
+      </div>
+
+      <div class="cards-grid">
+        <div class="module-card upcoming" data-keywords="thai ภาษาไทย ฉันทลักษณ์ กลอน โคลง กาพย์">
+          <div>
+            <div class="m-top">
+              <div class="m-icon">ก-ฮ</div>
+              <span class="status-pill">COMING SOON</span>
+            </div>
+            <h4>ฉันทลักษณ์และร้อยกรองไทย (Thai Prosody Lab)</h4>
+            <p>ตรวจสอบสัมผัสและแผนผังบังคับของกลอนสุภาพ โคลงสี่สุภาพ กาพย์ยานี ๑๑ และฉันท์แบบอัตโนมัติ</p>
+          </div>
+          <div class="m-footer">
+            <span>THAI</span>
+            <span>IN QUEUE</span>
+          </div>
+        </div>
+
+        <div class="module-card upcoming" data-keywords="thai หลักภาษา คำราชาศัพท์ ชนิดของคำ ประโยค">
+          <div>
+            <div class="m-top">
+              <div class="m-icon">หลัก</div>
+              <span class="status-pill">COMING SOON</span>
+            </div>
+            <h4>หลักภาษาไทยและโครงสร้างประโยค</h4>
+            <p>วิเคราะห์ชนิดของคำ คำสมาส-สนธิ คำราชาศัพท์ และโครงสร้างประโยคความรวม-ความซ้อน</p>
+          </div>
+          <div class="m-footer">
+            <span>THAI</span>
+            <span>IN QUEUE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04. ENGLISH (ภาษาอังกฤษ)
+         ============================================================ -->
+    <section class="faculty-section" data-faculty="english">
+      <div class="faculty-header">
+        <div>
+          <span class="fac-code">04 // ENGLISH</span>
+          <h3>ภาษาอังกฤษ (English Language)</h3>
+        </div>
+        <span class="fac-badge">COMING SOON</span>
+      </div>
+
+      <div class="cards-grid">
+        <div class="module-card upcoming" data-keywords="english grammar tenses syntax ภาษาอังกฤษ ไวยากรณ์">
+          <div>
+            <div class="m-top">
+              <div class="m-icon">ABC</div>
+              <span class="status-pill">COMING SOON</span>
+            </div>
+            <h4>English Tenses &amp; Grammar Visualizer</h4>
+            <p>เส้นเวลาเปรียบเทียบการใช้งานทั้ง 12 Tenses โครงสร้างประโยคเงื่อนไข (If-Clauses) และ Passive Voice</p>
+          </div>
+          <div class="m-footer">
+            <span>ENGLISH</span>
+            <span>IN QUEUE</span>
+          </div>
+        </div>
+
+        <div class="module-card upcoming" data-keywords="english vocabulary roots phonetics ศัพท์ รากศัพท์">
+          <div>
+            <div class="m-top">
+              <div class="m-icon">[ə]</div>
+              <span class="status-pill">COMING SOON</span>
+            </div>
+            <h4>Vocabulary Roots &amp; Phonetics Lab</h4>
+            <p>แยกส่วนประกอบรากศัพท์ (Prefix / Root / Suffix) และฝึกการออกเสียงตามหลักสัทศาสตร์</p>
+          </div>
+          <div class="m-footer">
+            <span>ENGLISH</span>
+            <span>IN QUEUE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="empty-search hidden" id="emptySearchMsg">
+      ไม่พบวิชาหรือหัวข้อที่ตรงกับคำค้นหา
+    </div>
+  </main>
+
+  <footer class="network-footer">
+    SEIKO — INTERACTIVE LEARNING PLATFORM
+  </footer>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>

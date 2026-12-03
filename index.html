@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SEIKO — Interactive Knowledge &amp; Laboratory Hub</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23040811'/%3E%3Cpath d='M68 30 C68 20, 32 20, 32 34 C32 48, 68 48, 68 64 C68 78, 32 78, 32 68' fill='none' stroke='%2338bdf8' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='72' cy='24' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
     <div class="brand">
       <div class="brand-logo">S</div>
       <div class="brand-text">
-        <h1>SEIKO <span class="ver-badge">OS v2.4</span></h1>
+        <h1>SEIKO <span class="ver-badge">OS v2.5</span></h1>
         <span>INTERACTIVE KNOWLEDGE &amp; SIMULATION NETWORK</span>
       </div>
     </div>
@@ -31,22 +31,23 @@
     <!-- HERO SECTION -->
     <section class="hero">
       <div class="hero-top-row">
-        <span class="hero-kicker">● 7 INTERACTIVE MODULES ONLINE</span>
+        <span class="hero-kicker">● 8 INTERACTIVE MODULES ONLINE</span>
         <span class="hero-subtag">ALL-DEVICE READY</span>
       </div>
       <h2>สำรวจ ทดลอง และเข้าใจทุกศาสตร์ผ่านการลงมือทำ</h2>
-      <p>คลังห้องทดลองเสมือนจริงและเครื่องมือการเรียนรู้เชิงโต้ตอบ ครอบคลุมวิทยาศาสตร์ คณิตศาสตร์ และวิทยาการคำนวณ ออกแบบให้ใช้งานได้ลื่นไหลและคมชัดบนทุกหน้าจอ</p>
+      <p>คลังห้องทดลองเสมือนจริงและเครื่องมือการเรียนรู้เชิงโต้ตอบ ครอบคลุมวิทยาศาสตร์ คณิตศาสตร์ ภาษาอังกฤษ และวิทยาการคำนวณ ออกแบบให้ใช้งานได้ลื่นไหลและคมชัดบนทุกหน้าจอ</p>
 
       <!-- SEARCH & FILTER BAR -->
       <div class="control-strip">
         <div class="search-box">
           <span class="search-icon">⌕</span>
-          <input type="text" id="moduleSearchInput" placeholder="ค้นหาห้องทดลอง (เช่น ตารางธาตุ, แก๊ส, สมการ, เศษส่วน, DNA)...">
+          <input type="text" id="moduleSearchInput" placeholder="ค้นหาห้องทดลอง (เช่น ตารางธาตุ, แก๊ส, สมการ, เศษส่วน, Tense, DNA)...">
         </div>
         <div class="filter-pills" id="categoryFilters">
           <button class="f-pill active" data-cat="all">ทั้งหมด (ALL)</button>
           <button class="f-pill" data-cat="science">SCIENCE</button>
           <button class="f-pill" data-cat="math">MATHEMATICS</button>
+          <button class="f-pill" data-cat="languages">LANGUAGES</button>
           <button class="f-pill" data-cat="computing">COMPUTING</button>
         </div>
       </div>
@@ -227,12 +228,59 @@
     </section>
 
     <!-- ==========================================
-         หมวด 3: COMPUTING & TECHNOLOGY (วิทยาการคำนวณ)
+         หมวด 3: LANGUAGES (ภาษาต่างประเทศ)
+         ========================================== -->
+    <section class="portal-section" data-section="languages">
+      <div class="section-head">
+        <div class="sh-left">
+          <span class="sec-num">03</span>
+          <h3>LANGUAGES (ภาษาต่างประเทศ)</h3>
+        </div>
+        <span class="badge-count">1 ONLINE • 1 UPCOMING</span>
+      </div>
+
+      <div class="cards-grid">
+        <!-- 12 English Tenses -->
+        <a class="module-card live" href="https://chanatpakorn3757.github.io/English-12-tenses/">
+          <div class="card-main">
+            <div class="m-top">
+              <div class="m-icon">12T</div>
+              <span class="status-pill live">● ONLINE</span>
+            </div>
+            <h4>12 English Tenses Lab (ระดับ ม.1)</h4>
+            <p>สรุปครบ 12 Tenses พร้อมเส้นเวลาจำลองเหตุการณ์ คำบอกเวลาที่พบบ่อยในข้อสอบ และแบบฝึกหัดเติมคำกริยา</p>
+          </div>
+          <div class="m-footer">
+            <span class="cat-label">ENGLISH GRAMMAR</span>
+            <span class="launch-cta">LAUNCH →</span>
+          </div>
+        </a>
+
+        <!-- เตรียมพัฒนาต่อ -->
+        <div class="module-card upcoming">
+          <div class="card-main">
+            <div class="m-top">
+              <div class="m-icon">VOC</div>
+              <span class="status-pill">COMING SOON</span>
+            </div>
+            <h4>Parts of Speech &amp; Sentence Builder</h4>
+            <p>ฝึกแยกชนิดของคำ (Noun, Verb, Adjective, Adverb) และต่อโครงสร้างประโยคภาษาอังกฤษ</p>
+          </div>
+          <div class="m-footer">
+            <span class="cat-label">ENGLISH GRAMMAR</span>
+            <span class="launch-cta">IN QUEUE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         หมวด 4: COMPUTING & TECHNOLOGY (วิทยาการคำนวณ)
          ========================================== -->
     <section class="portal-section" data-section="computing">
       <div class="section-head">
         <div class="sh-left">
-          <span class="sec-num">03</span>
+          <span class="sec-num">04</span>
           <h3>COMPUTING &amp; LOGIC (วิทยาการคำนวณ)</h3>
         </div>
         <span class="badge-count">COMING SOON</span>
@@ -265,6 +313,6 @@
     SEIKO NETWORK — INTERACTIVE LEARNING ARCHITECTURE
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
